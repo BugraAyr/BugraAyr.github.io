@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buğra Ayrancı</title>
+<meta name="claude:search" content="Kişisel portfolyo sitesi: bir bilgisayar mühendisliği öğrencisinin yapay zeka ve siber güvenlik çalışmaları, deneyimi, yayını, projeleri, sertifikaları ve iletişim bağlantıları. Ağ paketlerinin bir derin öğrenme dedektöründen geçtiği hareketli bir çizimle açılır. Türkçe ve İngilizce arasında geçiş yapılabilir. Özgeçmiş, CV sitesi, kişisel web sayfası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal site for recruiters and labs: confident, precise, uncluttered
+   IDEA   a network-traffic capture with a detector in the middle, as in his IP spoofing paper
+   PICTURE packets stream from hosts through an LSTM/GRU detector to a server; spoofed ones are stopped in red
+   COLOUR white ground, ink #0d1020, signal blue #1f3dff as full bands, alert red #ff3b30 accent
+   TYPE   Archivo 800 display + Inter text
+   LAYOUT title band across top with links, picture full width beneath; phone: title, picture, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0c18);--ink:light-dark(#0d1020,#eef0fa);--mut:light-dark(#555b70,#a3a9c2);--blue:#1f3dff;--blue2:light-dark(#e8ecff,#141a3d);--red:#ff3b30;--line:light-dark(#e3e5ee,#23283f);--card:light-dark(#ffffff,#10142a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+body.en .tr,body:not(.en) .en{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav .logo{font:800 18px Archivo,sans-serif;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav .logo b{color:var(--blue)}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav .links a{text-decoration:none;font-size:14px;font-weight:500;color:var(--mut);white-space:nowrap;padding:8px 0}
+nav .links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;flex:none}
+.lang button{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--mut);padding:7px 12px;border-radius:99px;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){nav .links{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Buğra<b>.</b></a>
+    <div class="links">
+      <a href="#hakkimda"><span class="tr">Hakkımda</span><span class="en">About</span></a>
+      <a href="#deneyim"><span class="tr">Deneyim</span><span class="en">Experience</span></a>
+      <a href="#yayin"><span class="tr">Yayın</span><span class="en">Publication</span></a>
+      <a href="#projeler"><span class="tr">Projeler</span><span class="en">Projects</span></a>
+      <a href="#sertifikalar"><span class="tr">Sertifikalar</span><span class="en">Certificates</span></a>
+      <a href="#iletisim"><span class="tr">İletişim</span><span class="en">Contact</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button id="btn-tr" aria-pressed="true">TR</button>
+      <button id="btn-en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+.hero .role{font:600 clamp(17px,1.8vw,20px) Inter,sans-serif;margin:16px 0 0;color:var(--blue)}
+.hero p.lead{font-size:17px;max-width:62ch;margin:14px 0 0;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;background:var(--card);white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{border-color:var(--blue)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:var(--mut)}
+.stage{margin-top:clamp(28px,4vw,48px);background:var(--blue);border-radius:22px 22px 0 0;position:relative;overflow:hidden}
+.fig{position:relative;height:clamp(300px,34vw,400px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:20px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#fff;z-index:1}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Buğra Ayrancı</h1>
+        <p class="role"><span class="tr">Bilgisayar Mühendisliği öğrencisi · Yapay Zeka × Siber Güvenlik</span><span class="en">Computer Engineering student · AI × Cybersecurity</span></p>
+        <p class="lead"><span class="tr">Eskişehir Osmangazi Üniversitesi'nde 4. sınıf öğrencisiyim. Derin öğrenme ile saldırı tespiti, yapay zeka sistemlerine yönelik adversarial saldırılar ve büyük dil modelleri üzerinde çalışıyorum. ISSLab üyesiyim.</span><span class="en">Fourth-year student at Eskişehir Osmangazi University. I work on deep-learning-based intrusion detection, adversarial attacks on AI systems and large language models. Member of ISSLab.</span></p>
+      </div>
+      <div>
+        <div class="cta">
+          <a class="btn pri" href="https://github.com/BugraAyr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/bugraayranci" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+          <a class="btn" href="mailto:bugraayranci55@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="tr">E-posta</span><span class="en">Email</span></a>
+        </div>
+        <div class="meta">
+          <span>Eskişehir, Türkiye</span>
+          <span>bugraayranci55@gmail.com</span>
+          <a href="https://orcid.org/0009-0004-0402-8761" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stage">
+    <div class="fig"><svg id="net" role="img" aria-label="Ağ paketleri bir derin öğrenme dedektöründen geçiyor; sahte IP'li paketler durduruluyor"></svg></div>
+    <div class="legend">
+      <span><i style="background:#fff"></i><span class="tr">Normal trafik</span><span class="en">Benign traffic</span></span>
+      <span><i style="background:var(--red)"></i><span class="tr">Sahte (spoofed) IP</span><span class="en">Spoofed IP</span></span>
+    </div>
+  </div>
+</header>
+
+<style>
+.blue-band{background:var(--blue);color:#fff}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px)}
+.about p{margin:0 0 14px;font-size:17px;color:#e6e9ff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px}
+.stat{border-top:2px solid rgba(255,255,255,.5);padding-top:10px}
+.stat b{display:block;font:800 clamp(28px,3.4vw,38px) Archivo,sans-serif;letter-spacing:-.02em}
+.stat span{font-size:14px;color:#d4daff}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.interests span{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:6px 12px;font-size:14px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band blue-band" id="hakkimda">
+  <div class="wrap about">
+    <div>
+      <h2><span class="tr">Bir sistemi korumanın yolu, onu nasıl kırabileceğini anlamaktan geçer.</span><span class="en">To protect a system, first understand how it breaks.</span></h2>
+      <div class="stats">
+        <div class="stat"><b>3.27</b><span class="tr">GPA / 4.0</span><span class="en">GPA / 4.0</span></div>
+        <div class="stat"><b>1</b><span class="tr">Hakemli makale</span><span class="en">Peer-reviewed paper</span></div>
+        <div class="stat"><b>7</b><span class="tr">Sertifika</span><span class="en">Certificates</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="tr">Yapay zeka, özellikle derin öğrenme alanındaki teorik temelimi güçlendirirken bunu pratik uygulamalarla destekliyorum. Sistem güvenliği, ağ yapıları ve bilgisayar mimarisine olan ilgim doğrultusunda ağ ve siber güvenlik alanlarında yetkinlik kazanmaya odaklanıyorum.</p>
+      <p class="tr">Intelligent Systems Security Lab (ISSLab) üyesi olarak araştırma, takım çalışması ve proje geliştirme süreçlerinde aktif rol alıyorum. Şu sıralar büyük dil modelleri, ileri derin öğrenme ve siber güvenlik üzerine kendimi geliştiriyorum.</p>
+      <p class="en">I build a solid theoretical base in artificial intelligence, especially deep learning, and back it with practical applications. Driven by an interest in system security, network structures and computer architecture, I focus on networking and cybersecurity.</p>
+      <p class="en">As a member of the Intelligent Systems Security Lab (ISSLab) I take part in research, teamwork and project development. Right now I am deepening my work on large language models, advanced deep learning and security.</p>
+      <div class="interests">
+        <span class="tr">Derin Öğrenme</span><span class="en">Deep Learning</span>
+        <span class="tr">Saldırı Tespiti (IDS)</span><span class="en">Intrusion Detection</span>
+        <span>Adversarial Attacks</span>
+        <span class="tr">Büyük Dil Modelleri</span><span class="en">LLMs</span>
+        <span class="tr">Ağ Trafiği Analizi</span><span class="en">Network Traffic Analysis</span>
+        <span class="tr">Görüntü İşleme</span><span class="en">Image Processing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.tl{list-style:none;margin:24px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.tl time{font-size:14px;color:var(--mut);white-space:nowrap;padding-top:2px}
+.tl .org{font-size:14px;color:var(--blue);font-weight:600;margin:2px 0 6px}
+.tl p{margin:0;color:var(--mut)}
+.edu .tl li{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band" id="deneyim">
+  <div class="wrap two">
+    <div>
+      <h2><span class="tr">Deneyim</span><span class="en">Experience</span></h2>
+      <ol class="tl">
+        <li><time><span class="tr">Temmuz 2026</span><span class="en">July 2026</span></time><div><h3><span class="tr">Yapay Zeka Geliştirme Stajı</span><span class="en">AI Development Intern</span></h3><div class="org">Okul Akademi</div><p class="tr">Basılı geometri şekillerini vektörel TikZ/LaTeX koduna çeviren uçtan uca bir yapay zeka hattı geliştirdim: Qwen3.6-27B modeli QLoRA ile ince ayarlandı, çok ajanlı öz-düzeltme ve 2.600 çiftlik sentetik bir veri seti kullanıldı.</p><p class="en">Built an end-to-end AI pipeline that converts printed geometry figures into vector TikZ/LaTeX code, fine-tuning Qwen3.6-27B with QLoRA, using multi-agent self-correction and a 2,600-pair synthetic dataset.</p></div></li>
+        <li><time><span class="tr">Mart 2025 – Devam</span><span class="en">Mar 2025 – Present</span></time><div><h3>ISSLab · Intelligent Systems Security Lab</h3><div class="org"><span class="tr">ESOGU · Lab üyesi</span><span class="en">ESOGU · Lab member</span></div><p class="tr">Akademik bir makaleye katkı sağladım; SSB SAGA Siber İkiz projesinde aktif olarak çalışmaya devam ediyorum.</p><p class="en">Contributed to an academic paper and continue to work actively on the SSB SAGA Cyber Twin project.</p></div></li>
+        <li><time><span class="tr">Haz – Tem 2025</span><span class="en">Jun – Jul 2025</span></time><div><h3><span class="tr">Bilgi Teknolojileri Stajı</span><span class="en">Information Technology Intern</span></h3><div class="org">Social Office · Online</div><p class="tr">Adobe Photoshop, Microsoft Excel, Python ve AutoCAD eğitimleri aldım; ardından bu alanlarda dört ayrı proje tamamladım. Referans mektubu mevcuttur.</p><p class="en">Trained in Adobe Photoshop, Microsoft Excel, Python and AutoCAD, then completed four separate projects in these areas. Reference letter available.</p></div></li>
+      </ol>
+    </div>
+    <div class="edu">
+      <h2><span class="tr">Eğitim</span><span class="en">Education</span></h2>
+      <ol class="tl">
+        <li><div><time><span class="tr">Eyl 2022 – Devam</span><span class="en">Sep 2022 – Present</span></time><h3 style="margin-top:6px"><span class="tr">Eskişehir Osmangazi Üniversitesi</span><span class="en">Eskişehir Osmangazi University</span></h3><div class="org"><span class="tr">Bilgisayar Mühendisliği · GPA 3.27/4.0</span><span class="en">Computer Engineering · GPA 3.27/4.0</span></div></div></li>
+        <li><div><time><span class="tr">Eyl 2016 – Haz 2020</span><span class="en">Sep 2016 – Jun 2020</span></time><h3 style="margin-top:6px"><span class="tr">Köksal Ersayın Anadolu Lisesi</span><span class="en">Köksal Ersayın Anatolian High School</span></h3><div class="org">Samsun · 92/100</div></div></li>
+      </ol>
+      <h3 style="margin-top:28px"><span class="tr">Diller</span><span class="en">Languages</span></h3>
+      <p class="mut" style="margin:8px 0 0"><span class="tr">Türkçe (ana dil) · İngilizce B2 (yeterlilik sınavı 79/100)</span><span class="en">Turkish (native) · English B2 (proficiency exam 79/100)</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.pub{background:var(--blue2)}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.paper .jr{font-size:14px;color:var(--mut);margin:12px 0}
+.paper p{margin:0 0 14px}
+.models{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.models li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center;font:700 15px Archivo,sans-serif}
+.models li.top{background:var(--blue);border-color:var(--blue);color:#fff}
+.models-note{font-size:14px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.paper{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pub" id="yayin">
+  <div class="wrap paper">
+    <div>
+      <h2>IP Spoofing Detection Using Deep Learning</h2>
+      <div class="jr">İ. K. Çekiş, <b>B. Ayrancı</b>, F. N. Salman, İ. Özçelik · <i>Applied Sciences</i> 15(17), 9508 · 2025</div>
+      <p class="tr">IP spoofing saldırılarını tespit etmek için sekiz derin öğrenme modeli karşılaştırıldı. En yüksek tespit başarısını LSTM ve GRU gösterdi. MLP ve DNN modelleri ONNX'e dönüştürüldükten sonra doğruluklarını korurken çok daha küçük boyuta ve daha hızlı çıkarıma ulaştı.</p>
+      <p class="en">Eight deep learning models were compared for detecting IP spoofing attacks. LSTM and GRU achieved the highest detection performance. After conversion to ONNX, the MLP and DNN models kept their accuracy while becoming much smaller and faster at inference.</p>
+      <a class="btn pri" href="https://doi.org/10.3390/app15179508" target="_blank" rel="noopener"><span class="tr">Makaleyi oku</span><span class="en">Read the paper</span> · DOI</a>
+    </div>
+    <div>
+      <ul class="models">
+        <li class="top">LSTM</li><li class="top">GRU</li><li>CNN</li><li>MLP</li><li>DNN</li><li>RNN</li><li>ResNet1D</li><li>xLSTM</li>
+      </ul>
+      <div class="models-note"><span class="tr">Karşılaştırılan sekiz model; mavi olanlar en iyi tespit başarısını verdi.</span><span class="en">The eight models compared; blue marks the best detectors.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card .tag{font-size:13px;font-weight:600;color:var(--blue)}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .stack-t{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.card .stack-t span{font-size:13px;background:var(--blue2);border-radius:6px;padding:3px 8px}
+.card a.more{font-size:14px;font-weight:600;color:var(--blue);text-decoration:none}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:12px;background:var(--blue2);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--mut);border-radius:6px}
+.bar.best .t i{background:var(--blue)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.card.wide{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.bar{grid-template-columns:7.5em minmax(0,1fr) 3.4em;font-size:13px}}
+</style>
+<section class="band" id="projeler">
+  <div class="wrap">
+    <h2><span class="tr">Projeler</span><span class="en">Projects</span></h2>
+    <div class="grid">
+      <article class="card wide">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="tag"><span class="tr">Grup projesi · Olasılık dersi · Mayıs 2025</span><span class="en">Group project · Probability course · May 2025</span></div>
+          <h3><span class="tr">Teknoloji Çalışanlarında Ruh Sağlığı Tahmini</span><span class="en">Mental Health Prediction for Tech Professionals</span></h3>
+          <p class="tr">OSMI 2016 "Mental Health in Tech" anketindeki 1.400'ü aşkın yanıt kullanılarak, bir kişinin şu anda ruh sağlığı bozukluğu yaşayıp yaşamadığını tahmin eden makine öğrenmesi modelleri kuruldu. Üç kişilik ekip; one-hot kodlama, Spearman korelasyonu, ROC AUC ve karışıklık matrisiyle değerlendirme.</p>
+          <p class="en">Using 1,400+ responses from the OSMI 2016 "Mental Health in Tech" survey, a team of three built ML models that predict whether a person currently has a mental health disorder. One-hot encoding, Spearman correlation, evaluated with ROC AUC and confusion matrices.</p>
+          <div class="stack-t"><span>Python</span><span>scikit-learn</span><span>XGBoost</span><span>Jupyter</span></div>
+          <a class="more" href="https://github.com/BugraAyr/Mental_Health_Prediction_for_Tech_Professionals" target="_blank" rel="noopener"><span class="tr">GitHub'da incele →</span><span class="en">View on GitHub →</span></a>
+        </div>
+        <div>
+          <div class="tag" style="margin-bottom:10px"><span class="tr">Model doğruluğu (%)</span><span class="en">Model accuracy (%)</span></div>
+          <div class="bars" id="bars"></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="tag"><span class="tr">SSB SAGA · ESOGU proje üyesi · 2025–2026</span><span class="en">SSB SAGA · ESOGU project member · 2025–2026</span></div>
+        <h3><span class="tr">Siber İkiz (Cyber Twin)</span><span class="en">Cyber Twin</span></h3>
+        <p class="tr">Yapay zeka tabanlı sistemlere karşı geliştirilen adversarial saldırıları tespit etmek ve etkisiz hale getirmek için çok katmanlı çalışmalar.</p>
+        <p class="en">Multi-layered work to detect and neutralise adversarial attacks developed against AI-based systems.</p>
+        <div class="stack-t"><span>Adversarial ML</span><span>PyTorch</span><span>Security</span></div>
+      </article>
+      <article class="card">
+        <div class="tag">Okul Akademi · 2026</div>
+        <h3><span class="tr">Geometri Şekillerinden TikZ Kodu</span><span class="en">Geometry Figures to TikZ</span></h3>
+        <p class="tr">Basılı geometri çizimlerini vektörel TikZ/LaTeX koduna dönüştüren, QLoRA ile ince ayarlanmış Qwen3.6-27B ve çok ajanlı öz-düzeltme kullanan uçtan uca hat.</p>
+        <p class="en">End-to-end pipeline turning printed geometry drawings into vector TikZ/LaTeX, using a QLoRA-tuned Qwen3.6-27B and multi-agent self-correction.</p>
+        <div class="stack-t"><span>LLM</span><span>QLoRA</span><span>Multi-agent</span><span>LaTeX</span></div>
+      </article>
+      <article class="card">
+        <div class="tag"><span class="tr">Yayın · 2025</span><span class="en">Publication · 2025</span></div>
+        <h3><span class="tr">IP Spoofing Tespiti</span><span class="en">IP Spoofing Detection</span></h3>
+        <p class="tr">Sekiz derin öğrenme modeliyle sahte IP'li trafiğin tespiti ve ONNX ile hafif, hızlı çıkarım.</p>
+        <p class="en">Detecting spoofed-IP traffic with eight deep learning models, plus lightweight, fast inference via ONNX.</p>
+        <div class="stack-t"><span>LSTM</span><span>GRU</span><span>ONNX</span></div>
+        <a class="more" href="#yayin"><span class="tr">Makale detayı →</span><span class="en">Paper details →</span></a>
+      </article>
+      <article class="card">
+        <div class="tag"><span class="tr">Araştırma</span><span class="en">Research</span></div>
+        <h3>Adversarial Attacks</h3>
+        <p class="tr">Derin öğrenme modellerine yönelik adversarial saldırılar ve modellerin dayanıklılığının analizi.</p>
+        <p class="en">Adversarial attacks on deep learning models and analysis of model robustness.</p>
+        <div class="stack-t"><span>Deep Learning</span><span>Robustness</span></div>
+      </article>
+      <article class="card">
+        <div class="tag"><span class="tr">Öneri sistemi</span><span class="en">Recommender</span></div>
+        <h3><span class="tr">Film Öneri Sistemi</span><span class="en">Movie Recommender</span></h3>
+        <p class="tr">Kullanıcı tercihlerine göre kişiselleştirilmiş film önerileri sunan öneri sistemi.</p>
+        <p class="en">A recommender system offering personalised movie suggestions based on user preferences.</p>
+        <div class="stack-t"><span>Python</span><span>ML</span></div>
+      </article>
+      <article class="card">
+        <div class="tag"><span class="tr">Veri analizi</span><span class="en">Data analysis</span></div>
+        <h3>EuroLeague Fantasy</h3>
+        <p class="tr">EuroLeague fantasy oyunu için oyuncu verilerini analiz eden uygulama.</p>
+        <p class="en">An app that analyses player data for the EuroLeague fantasy game.</p>
+        <div class="stack-t"><span>Python</span><span>Data</span></div>
+      </article>
+      <article class="card">
+        <div class="tag"><span class="tr">Görüntü işleme</span><span class="en">Computer vision</span></div>
+        <h3>Image Processing</h3>
+        <p class="tr">Görüntü işleme teknikleriyle görsel veriler üzerinde analiz ve dönüşümler.</p>
+        <p class="en">Analysis and transformations on visual data with image processing techniques.</p>
+        <div class="stack-t"><span>OpenCV</span><span>Python</span></div>
+      </article>
+      <article class="card">
+        <div class="tag"><span class="tr">Ağ</span><span class="en">Networking</span></div>
+        <h3><span class="tr">Network Projesi</span><span class="en">Network Project</span></h3>
+        <p class="tr">Ağ yapıları ve iletişim üzerine geliştirilen proje.</p>
+        <p class="en">A project on network structures and communication.</p>
+        <div class="stack-t"><span>Networking</span><span>Linux</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.certs{border-top:1px solid var(--line)}
+.clist{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.clist li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.clist .who{font:700 14px Archivo,sans-serif;color:var(--blue)}
+.clist .d{display:block;font-size:13px;color:var(--mut)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;font-size:15px;background:var(--card)}
+</style>
+<section class="band certs" id="sertifikalar">
+  <div class="wrap">
+    <h2><span class="tr">Sertifikalar ve yetenekler</span><span class="en">Certificates and skills</span></h2>
+    <ul class="clist" id="certs"></ul>
+    <div class="skills">
+      <div><h3><span class="tr">Programlama</span><span class="en">Programming</span></h3><div class="chips"><span>Python</span><span>Go</span><span>C</span><span>C++</span><span>C#</span></div></div>
+      <div><h3><span class="tr">Yapay zeka</span><span class="en">AI</span></h3><div class="chips"><span>Deep Learning</span><span>Machine Learning</span><span>LLM fine-tuning</span><span>QLoRA</span></div></div>
+      <div><h3><span class="tr">Araçlar</span><span class="en">Tools</span></h3><div class="chips"><span>Docker</span><span>Linux</span><span>ONNX</span><span>Git</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--blue);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+footer h2{font-size:clamp(32px,5vw,52px)}
+footer p{color:#dfe4ff;margin:14px 0 0;max-width:52ch}
+footer .btn{background:#fff;color:#0d1020;border-color:#fff}
+footer .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+footer .small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.3);padding-top:18px;font-size:13px;color:#d4daff;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band" id="iletisim">
+  <div class="wrap">
+    <div>
+      <h2><span class="tr">Birlikte çalışalım</span><span class="en">Let's work together</span></h2>
+      <p class="tr">Staj, araştırma ve proje fırsatları için bana e-posta veya LinkedIn üzerinden ulaşabilirsiniz.</p>
+      <p class="en">For internships, research and project opportunities, reach me by email or on LinkedIn.</p>
+    </div>
+    <div class="cta">
+      <a class="btn" href="mailto:bugraayranci55@gmail.com">bugraayranci55@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/bugraayranci" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/BugraAyr" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://orcid.org/0009-0004-0402-8761" target="_blank" rel="noopener">ORCID</a>
+    </div>
+    <div class="small"><span>© 2026 Buğra Ayrancı</span><span>Eskişehir, Türkiye</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const models=[["Random Forest",88.89],["AdaBoost",88.61],["Gradient Boosting",88.33],["XGBoost",87.50],["Logistic Regression",83.89],["K-Nearest Neighbors",82.78],["Decision Tree",82.78]];
+const lo=75,hi=90;
+document.getElementById('bars').innerHTML=models.map((m,i)=>`<div class="bar${i===0?' best':''}"><span>${m[0]}</span><span class="t"><i style="width:${((m[1]-lo)/(hi-lo)*100).toFixed(1)}%"></i></span><span class="v">${m[1].toFixed(2)}</span></div>`).join('');
+
+const certs=[["NVIDIA","Building Agentic AI Applications with LLMs","07.03.2026","07.03.2026"],["BTK","Sızma Testi","10.03.2026","10.03.2026 · Penetration Testing"],["NVIDIA","Rapid Application Development with LLMs","29.11.2025","29.11.2025"],["Techcareer","Intro to Machine Learning Workshop","11.04.2025","11.04.2025"],["Cisco","Introduction to Cybersecurity","16.03.2025","16.03.2025"],["IBM","Artificial Intelligence Fundamentals","13.03.2025","13.03.2025 · SkillsBuild"],["NVIDIA","Applications of AI for Predictive Maintenance","23.02.2025","23.02.2025"]];
+document.getElementById('certs').innerHTML=certs.map(c=>`<li><span class="who">${c[0]}</span><span>${c[1]}<span class="d tr">${c[2]}</span><span class="d en">${c[3]}</span></span></li>`).join('');
+
+const setLang=l=>{document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;document.getElementById('btn-tr').setAttribute('aria-pressed',l==='tr');document.getElementById('btn-en').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('lang',l)}catch(e){}};
+document.getElementById('btn-tr').addEventListener('click',()=>setLang('tr'));
+document.getElementById('btn-en').addEventListener('click',()=>setLang('en'));
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+setLang(saved||((navigator.language||'tr').startsWith('tr')?'tr':'en'));
+
+const s=document.getElementById('net');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let geo=null,packets=[],seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<560,n=narrow?4:6;
+  const padY=H*.14,bottom=H-56;
+  const hx=narrow?34:W*.09,dx=W*.5,sx=W-(narrow?40:W*.09);
+  const hosts=Array.from({length:n},(_,i)=>({x:hx,y:padY+(bottom-padY)*(i/(n-1))}));
+  const dy=(padY+bottom)/2,dw=narrow?96:150,dh=narrow?84:110;
+  geo={hosts,dx,dy,dw,dh,sx,sy:dy,W,H};
+  const host=(h,i)=>`<g transform="translate(${h.x},${h.y})"><rect x="-18" y="-13" width="36" height="26" rx="5" fill="#fff" opacity=".95"/><rect x="-12" y="-7" width="24" height="10" rx="2" fill="#1f3dff" opacity=".35"/><circle cx="10" cy="8" r="2" fill="#1f3dff"/></g>`;
+  const wires=hosts.map(h=>`<path d="M${h.x+18},${h.y} C${(h.x+dx)/2},${h.y} ${(h.x+dx)/2},${dy} ${dx-dw/2},${dy}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>`).join('');
+  const rack=[0,1,2,3].map(i=>`<rect x="-26" y="${-40+i*21}" width="52" height="17" rx="3" fill="#fff" opacity="${.95-i*.08}"/><circle cx="16" cy="${-31.5+i*21}" r="2.5" fill="#1f3dff"/>`).join('');
+  s.innerHTML=`<defs><pattern id="gp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,.07)"/></pattern></defs>
+  <rect width="${W}" height="${H}" fill="url(#gp)"/>
+  ${wires}
+  <line x1="${dx+dw/2}" y1="${dy}" x2="${sx-28}" y2="${dy}" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+  ${hosts.map(host).join('')}
+  <g transform="translate(${dx},${dy})">
+    <rect x="${-dw/2}" y="${-dh/2+6}" width="${dw}" height="${dh}" rx="16" fill="#0d1020" opacity=".25"/>
+    <rect x="${-dw/2}" y="${-dh/2}" width="${dw}" height="${dh}" rx="16" fill="#fff"/>
+    <rect x="${-dw/2}" y="${-dh/2}" width="${dw}" height="5" rx="2" fill="#ff3b30"/>
+    <text x="0" y="${narrow?-6:-10}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="${narrow?17:22}" fill="#0d1020">LSTM · GRU</text>
+    <text x="0" y="${narrow?16:18}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#555b70">${narrow?'detektör':'spoofing detektörü'}</text>
+    <g id="flag" opacity="0"><circle cx="${dw/2-14}" cy="${-dh/2+18}" r="8" fill="#ff3b30"/><path d="M${dw/2-17},${-dh/2+15} l6,6 M${dw/2-11},${-dh/2+15} l-6,6" stroke="#fff" stroke-width="2"/></g>
+  </g>
+  <g transform="translate(${sx},${dy})">${rack}</g>
+  <text x="${sx}" y="${dy+62}" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#fff">server</text>
+  <g id="pk"></g>`;
+  if(reduce)renderStatic();
+};
+const renderStatic=()=>{
+  const g=s.querySelector('#pk');if(!g||!geo)return;
+  const {hosts,dx,dy,dw,sx}=geo;let out='';
+  hosts.forEach((h,i)=>{const t=.55;const p=pt(h,t);out+=`<circle cx="${p.x}" cy="${p.y}" r="5" fill="${i===1?'#ff3b30':'#fff'}"/>`});
+  out+=`<circle cx="${(dx+dw/2+sx)/2}" cy="${dy}" r="5" fill="#fff"/>`;g.innerHTML=out;
+  const f=s.querySelector('#flag');if(f)f.setAttribute('opacity',1);
+};
+const pt=(h,t)=>{const {dx,dy,dw}=geo;const x0=h.x+18,x3=dx-dw/2,cx=(h.x+dx)/2;const u=1-t;
+  return{x:u*u*u*x0+3*u*u*t*cx+3*u*t*t*cx+t*t*t*x3,y:u*u*u*h.y+3*u*u*t*h.y+3*u*t*t*dy+t*t*t*dy}};
+const ro=new ResizeObserver(draw);ro.observe(s);
+let last=0,spawn=0,flagT=0;
+const tick=ts=>{
+  const dt=Math.min(50,ts-(last||ts));last=ts;
+  if(geo){
+    spawn-=dt;
+    if(spawn<=0){spawn=380+rnd()*420;packets.push({h:Math.floor(rnd()*geo.hosts.length),t:0,stage:0,bad:rnd()<.22})}
+    const {dx,dy,dw,sx}=geo;let out='';
+    packets.forEach(p=>{
+      if(p.stage===0){p.t+=dt/1700;if(p.t>=1){if(p.bad){p.stage=2;p.t=0;flagT=900}else{p.stage=1;p.t=0}}}
+      else if(p.stage===1){p.t+=dt/1100}
+      else{p.t+=dt/600}
+    });
+    packets=packets.filter(p=>!(p.stage===1&&p.t>=1)&&!(p.stage===2&&p.t>=1));
+    packets.forEach(p=>{
+      if(p.stage===0){const q=pt(geo.hosts[p.h],p.t);out+=`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5" fill="${p.bad?'#ff3b30':'#fff'}"/>`}
+      else if(p.stage===1){const x=dx+dw/2+(sx-28-dx-dw/2)*p.t;out+=`<circle cx="${x.toFixed(1)}" cy="${dy}" r="5" fill="#fff"/>`}
+      else{out+=`<circle cx="${dx-dw/2}" cy="${dy}" r="${(5+p.t*14).toFixed(1)}" fill="none" stroke="#ff3b30" stroke-width="2" opacity="${(1-p.t).toFixed(2)}"/>`}
+    });
+    const g=s.querySelector('#pk');if(g)g.innerHTML=out;
+    flagT-=dt;const f=s.querySelector('#flag');if(f)f.setAttribute('opacity',flagT>0?1:0);
+  }
+  requestAnimationFrame(tick);
+};
+if(!reduce)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
